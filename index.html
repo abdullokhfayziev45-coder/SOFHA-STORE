@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOFHA</title>
+<style>
+:root{color-scheme:light;--bg:#f3f7f5;--card:#fff;--ink:#12332b;--mute:#5d746d;--green:#14664f;--on:#fff;--gold:#b8892d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1c18;--card:#172b25;--ink:#e7f1ed;--mute:#9bb3ab;--green:#3fa585;--on:#06150f;--gold:#d9ae55}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px 16px calc(90px + env(safe-area-inset-bottom))}
+h1{font:600 34px Georgia,serif;color:var(--green);margin:8px 0;text-align:center}
+h2{font-size:20px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--gold);border-radius:12px;background:var(--card);padding:11px}
+button{cursor:pointer}
+.main{background:var(--green);color:var(--on);border-color:var(--green);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arch{border-radius:90px 90px 14px 14px;padding:42px 8px 18px;font-weight:600}
+.item{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.col{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.bar{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom))}
+small{color:var(--mute)}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20200%27%3E%3Cg%20fill%3D%27%2314664f55%27%3E%3Crect%20x%3D%2720%27%20y%3D%2750%27%20width%3D%279%27%20height%3D%27150%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2775%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M20%2050l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27175%27%20y%3D%2770%27%20width%3D%279%27%20height%3D%27130%27/%3E%3Crect%20x%3D%27172%27%20y%3D%2795%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M175%2070l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%2730%27%20y%3D%27145%27%20width%3D%27145%27%20height%3D%2755%27/%3E%3Cpath%20d%3D%27M70%20145c-8-30%2020-38%2033-58%2013%2020%2041%2028%2033%2058z%27/%3E%3Crect%20x%3D%27225%27%20y%3D%2760%27%20width%3D%279%27%20height%3D%27140%27/%3E%3Crect%20x%3D%27222%27%20y%3D%2785%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M225%2060l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27370%27%20y%3D%2745%27%20width%3D%279%27%20height%3D%27155%27/%3E%3Crect%20x%3D%27367%27%20y%3D%2770%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M370%2045l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27225%27%20y%3D%27170%27%20width%3D%27155%27%20height%3D%2730%27/%3E%3C/g%3E%3Cpath%20d%3D%27M102%2087V70%27%20stroke%3D%27%23b8892d%27%20stroke-width%3D%273%27/%3E%3Crect%20x%3D%27275%27%20y%3D%27125%27%20width%3D%2762%27%20height%3D%2765%27%20fill%3D%27%23151515cc%27/%3E%3Crect%20x%3D%27275%27%20y%3D%27139%27%20width%3D%2762%27%20height%3D%278%27%20fill%3D%27%23b8892d%27/%3E%3C/svg%3E") bottom center/100% auto fixed no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%3E%3Cpath%20d%3D%27M40%208l8%2024%2024%208-24%208-8%2024-8-24-24-8%2024-8z%27%20fill%3D%27none%27%20stroke%3D%27%23b8892d%27%20opacity%3D%27.18%27/%3E%3C/svg%3E");background-color:var(--bg);min-height:100vh}
+@media(prefers-color-scheme:dark){body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20200%27%3E%3Cg%20fill%3D%27%233fa58555%27%3E%3Crect%20x%3D%2720%27%20y%3D%2750%27%20width%3D%279%27%20height%3D%27150%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2775%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M20%2050l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27175%27%20y%3D%2770%27%20width%3D%279%27%20height%3D%27130%27/%3E%3Crect%20x%3D%27172%27%20y%3D%2795%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M175%2070l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%2730%27%20y%3D%27145%27%20width%3D%27145%27%20height%3D%2755%27/%3E%3Cpath%20d%3D%27M70%20145c-8-30%2020-38%2033-58%2013%2020%2041%2028%2033%2058z%27/%3E%3Crect%20x%3D%27225%27%20y%3D%2760%27%20width%3D%279%27%20height%3D%27140%27/%3E%3Crect%20x%3D%27222%27%20y%3D%2785%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M225%2060l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27370%27%20y%3D%2745%27%20width%3D%279%27%20height%3D%27155%27/%3E%3Crect%20x%3D%27367%27%20y%3D%2770%27%20width%3D%2715%27%20height%3D%275%27/%3E%3Cpath%20d%3D%27M370%2045l4.5-18%204.5%2018z%27/%3E%3Crect%20x%3D%27225%27%20y%3D%27170%27%20width%3D%27155%27%20height%3D%2730%27/%3E%3C/g%3E%3Cpath%20d%3D%27M102%2087V70%27%20stroke%3D%27%23d9ae55%27%20stroke-width%3D%273%27/%3E%3Crect%20x%3D%27275%27%20y%3D%27125%27%20width%3D%2762%27%20height%3D%2765%27%20fill%3D%27%23000%27/%3E%3Crect%20x%3D%27275%27%20y%3D%27139%27%20width%3D%2762%27%20height%3D%278%27%20fill%3D%27%23d9ae55%27/%3E%3C/svg%3E") bottom center/100% auto fixed no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%3E%3Cpath%20d%3D%27M40%208l8%2024%2024%208-24%208-8%2024-8-24-24-8%2024-8z%27%20fill%3D%27none%27%20stroke%3D%27%23d9ae55%27%20opacity%3D%27.18%27/%3E%3C/svg%3E");background-color:var(--bg);min-height:100vh}}
+</style></head><body><div id="app"></div>
+<script>
+// SOZLAMALAR: buyurtma qabul qiladigan Telegram username (@ belgisisiz)
+const SHOP={m:"sofha_admin",f:"mimstore_adminka"};
+// Mahsulotlar (namuna). uzs va egp narxlarini o'zingiznikiga almashtiring
+const P=[
+{id:1,c:0,t:8,n:["Joynamoz 8 mm","Коврик 8 мм","Prayer mat 8 mm","سجادة ٨ مم"],uzs:220000,egp:900},
+{id:2,c:0,t:4,n:["Joynamoz 4 mm","Коврик 4 мм","Prayer mat 4 mm","سجادة ٤ مم"],uzs:150000,egp:600},
+{id:3,c:1,n:["Muattar sprey","Ароматный спрей","Scented spray","معطر"],uzs:60000,egp:250},
+{id:4,c:2,n:["Daftar va ruchka","Блокнот и ручка","Notebook and pen","دفتر وقلم"],uzs:45000,egp:180},
+{id:5,c:3,n:["Sovg‘a to‘plami","Подарочный набор","Gift set","طقم هدية"],uzs:300000,egp:1200}];
+const C=[["Joynamozlar","Коврики","Prayer mats","سجاجيد الصلاة"],["Spreylar","Спреи","Sprays","المعطرات"],["Kanstovarlar","Канцтовары","Stationery","القرطاسية"],["Sovg‘alar","Подарки","Gifts","الهدايا"]];
+const T={
+back:["Orqaga","Назад","Back","رجوع"],
+add:["Savatga","В корзину","Add to cart","أضف إلى السلة"],
+cart:["Savat","Корзина","Cart","السلة"],
+empty:["Savat bo‘sh. Bo‘limdan tovar tanlang.","Корзина пуста. Выберите товар.","Your cart is empty. Pick a product.","السلة فارغة. اختر منتجًا."],
+total:["Jami","Итого","Total","المجموع"],
+name:["Ismingiz","Ваше имя","Your name","اسمك"],
+phone:["Telefon raqam","Номер телефона","Phone number","رقم الهاتف"],
+addr:["Manzil (yoki joylashuvni yuboring)","Адрес (или отправьте геолокацию)","Address (or share location)","العنوان (أو أرسل موقعك)"],
+loc:["Joylashuvni qo‘shish","Добавить геолокацию","Add my location","أضف موقعي"],
+ok:["Joylashuv qo‘shildi","Геолокация добавлена","Location added","تمت إضافة الموقع"],
+fail:["Joylashuv olinmadi. Manzilni yozing.","Не удалось. Напишите адрес.","Couldn’t get location. Type your address.","تعذر تحديد الموقع. اكتب العنوان."],
+m:["Erkaklar uchun: buyurtma yuborish","Для мужчин: отправить заказ","Men: send order","للرجال: أرسل الطلب"],
+f:["Ayollar uchun: buyurtma yuborish","Для женщин: отправить заказ","Women: send order","للنساء: أرسلي الطلب"],
+need:["Telefon va manzil yoki joylashuvni kiriting.","Укажите телефон и адрес или геолокацию.","Enter phone and address or location.","أدخل الهاتف والعنوان أو الموقع."]};
+let tg=null;
+const sdk=document.createElement("script");sdk.src="https://telegram.org/js/telegram-web-app.js";sdk.async=true;
+sdk.onload=()=>{tg=window.Telegram&&Telegram.WebApp;tg&&(tg.ready(),tg.expand())};
+setTimeout(()=>document.head.appendChild(sdk));
+let country="",l=0,view="start",cat=0,thick=8,cart={},f={name:"",phone:"",addr:"",geo:""};
+const t=k=>T[k][l];
+const cur=()=>country==="uz"?"uzs":"egp";
+const money=v=>v.toLocaleString("en-US").replace(/,/g," ")+" "+(country==="uz"?["so‘m","сум","UZS","سوم"][l]:"EGP");
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sum=()=>P.reduce((a,p)=>a+(cart[p.id]||0)*p[cur()],0);
+const btn=(a,x,cls="")=>`<button class="${cls}" onclick="${a}">${x}</button>`;
+function go(v){view=v;draw();scrollTo(0,0)}
+function pick(c){country=c;cart={};go("home")}
+function ch(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];draw()}
+function draw(){
+document.documentElement.dir=l===3?"rtl":"ltr";
+document.documentElement.lang=["uz","ru","en","ar"][l];
+let h=`<h1>SOFHA</h1><div class="row"><select aria-label="Language" onchange="l=+this.value;draw()">${["O‘zbek","Русский","English","العربية"].map((x,i)=>`<option value="${i}" ${i===l?"selected":""}>${x}</option>`).join("")}</select>${view==="start"?"":btn("go('start')",country==="uz"?"🇺🇿 UZS":"🇪🇬 EGP")}</div>`;
+if(view==="start")h+=`<div class="col">${btn("pick('uz')","🇺🇿 O‘zbekiston","main")}${btn("pick('eg')","🇪🇬 مصر / Misr","main")}</div>`;
+if(view==="home")h+=`<div class="grid">${C.map((c,i)=>btn(`cat=${i};go('list')`,c[l],"arch")).join("")}</div>`;
+if(view==="list"){
+h+=btn("go('home')",t("back"))+`<h2>${C[cat][l]}</h2>`;
+if(cat===0)h+=`<div class="row">${[8,4].map(x=>btn(`thick=${x};draw()`,x+" mm",thick===x?"main":"")).join("")}</div>`;
+h+=`<div class="grid">${P.filter(p=>p.c===cat&&(cat||p.t===thick)).map(p=>`<div class="item"><b>${p.n[l]}</b><span>${money(p[cur()])}</span>${btn(`ch(${p.id},1)`,t("add")+(cart[p.id]?` (${cart[p.id]})`:""),"main")}</div>`).join("")}</div>`}
+if(view==="cart"){
+h+=btn("go('home')",t("back"))+`<h2>${t("cart")}</h2>`;
+if(!count())h+=`<p>${t("empty")}</p>`;
+else{h+=P.filter(p=>cart[p.id]).map(p=>`<div class="row"><span>${p.n[l]}<br><small>${money(p[cur()]*cart[p.id])}</small></span><span>${btn(`ch(${p.id},-1)`,"−")} ${cart[p.id]} ${btn(`ch(${p.id},1)`,"+")}</span></div>`).join("");
+h+=`<h2>${t("total")}: ${money(sum())}</h2><div class="col">${["name","phone","addr"].map(k=>`<input type="${k==="phone"?"tel":"text"}" placeholder="${t(k)}" aria-label="${t(k)}" oninput="f.${k}=this.value">`).join("")}${btn("locate()",f.geo?t("ok"):t("loc"))}<small id="msg" role="status"></small>${btn("send('m')",t("m"),"main")}${btn("send('f')",t("f"),"main")}</div>`}}
+app.innerHTML=h+(view!=="start"&&view!=="cart"?btn("go('cart')",`${t("cart")} (${count()})`,"main bar"):"");
+if(view==="cart")app.querySelectorAll("input").forEach((e,i)=>e.value=f[["name","phone","addr"][i]])}
+const say=x=>{const m=document.getElementById("msg");if(m)m.textContent=x};
+function locate(){
+if(!navigator.geolocation)return say(t("fail"));
+navigator.geolocation.getCurrentPosition(p=>{f.geo=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;draw()},()=>say(t("fail")),{timeout:10000})}
+function send(g){
+if(f.phone.replace(/\D/g,"").length<9||!(f.addr.trim()||f.geo))return say(t("need"));
+const text=["SOFHA buyurtma",country==="uz"?"Davlat: O‘zbekiston":"Davlat: Misr",...P.filter(p=>cart[p.id]).map(p=>`${p.n[0]} × ${cart[p.id]}`),"Jami: "+money(sum()),"Ism: "+f.name,"Tel: "+f.phone,"Manzil: "+f.addr,f.geo].join("\n");
+const url=`https://t.me/${SHOP[g]}?text=${encodeURIComponent(text)}`;
+tg&&tg.initData?tg.openTelegramLink(url):open(url)}
+draw();
+</script></body></html>
